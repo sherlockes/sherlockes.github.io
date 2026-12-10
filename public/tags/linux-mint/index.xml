@@ -6,8 +6,15 @@
     <description>Recent content in Linux Mint on Sherblog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Tue, 21 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://hugopreview.vps.sherblog.es/tags/linux-mint/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Fallo del HDMI en Linux Mint</title>
+      <link>https://hugopreview.vps.sherblog.es/fallo-del-hdmi-en-linux-mint/</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://hugopreview.vps.sherblog.es/fallo-del-hdmi-en-linux-mint/</guid>
+      <description>&lt;p&gt;Encender el ordenador y que la pantalla del monitor se quede en negro puede llegar a dar un poco de miedo. Esto me ha pasado desde hace unos días y aquí dejo la razón y como lo he arreglado.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Mi Post-instalación de Linux Mint</title>
       <link>https://hugopreview.vps.sherblog.es/mi-post-instalaci%C3%B3n-de-linux-mint/</link>

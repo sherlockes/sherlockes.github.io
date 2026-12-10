@@ -124,6 +124,42 @@
 	<article class="list__item post">
 	
 	<figure class="list__thumbnail thumbnail">
+		<a class="thumbnail__link" href="/raspberry-red-y-wifi/">
+		<img class="thumbnail__image" src="/images/raspberry_logo.png" alt="Raspberry red y wifi">
+		</a>
+	</figure>
+	<header class="list__header">
+		<h2 class="list__title post__title">
+			<a href="/raspberry-red-y-wifi/" rel="bookmark">
+			Raspberry red y wifi
+			</a>
+		</h2>
+		<div class="list__meta meta">
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2018-04-02T00:00:00Z">2018-04-02</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/raspberry/" rel="category">Raspberry</a>
+	</span>
+</div></div>
+	</header>
+	<div class="content list__excerpt post__content clearfix">
+		<h3 id="configurar-red-y-wifi">Configurar red y wifi</h3>
+<p>Es interesante que la Raspberry arranque siempre con la misma dirección ip de red si queremos con ella automatizar algún servicio.  Para ello, en primer lugar hay que editar el archivo &ldquo;/etc/dhcpcd.conf&rdquo; mediante la instrucción <code>sudo nano /etc/dhcpcd.conf</code> e introduciremos al final las siguientes líneas (dependiendo de la configuración de la red y del router.</p>
+<pre tabindex="0"><code>interface eth0
+
+static ip_address=192.168.1.202/24
+static routers=192.168.1.1
+static domain_name_servers=192.168.1.1
+</code></pre><ul>
+<li>Guardamos el archivo =&gt; Ctrl + o</li>
+<li>Salimos del editor nano =&gt; Ctrl + x</li>
+<li>Reiniciamos la Raspberry =&gt; sudo reboot</li>
+<li>Nos logamos de nuevo a través de la nueva ip</li>
+<li>Comprobamos que ha funcionado =&gt; ip a</li>
+</ul>
+<p>Ahora vamos a intentar ir un paso más allá y configurar la conexión a la red a través del módulo integrado wifi que trae la Raspberry 3.  Para configurar la red inalámbrica hay que editar el archivo &ldquo;/etc/wpa_supplicant/wpa_supplicant.conf&rdquo;</p>
+	</div>
+</article><article class="list__item post">
+	
+	<figure class="list__thumbnail thumbnail">
 		<a class="thumbnail__link" href="/raspberry-apache-y-php/">
 		<img class="thumbnail__image" src="/images/raspberry_logo.png" alt="Raspberry apache y php">
 		</a>
@@ -357,32 +393,6 @@ curl -L https://install.pivpn.io | bash
 		<h3 id="que-es-dokuwiki">Que es DokuWiki</h3>
 <p>Según la <a href="https://es.wikipedia.org/wiki/DokuWiki">Wikipedia</a>, <a href="https://www.dokuwiki.org/dokuwiki">DokuWiki</a> es un software para gestión de webs colaborativas de tipo wiki, escrito en lenguaje de programación PHP y distribuido en código abierto bajo la licencia GPL. Está enfocado para ser usado por grupos de desarrolladores, grupos de trabajo en general y pequeñas empresas. Su sintaxis es similar a la de MediaWiki, aunque a diferencia de este software, la información se almacena en archivos de texto planos, por lo que no requiere el uso de una base de datos. DokuWiki fue creado por Andreas Göhr en junio de 2004. Desde su inclusión en distribuciones Linux como Debian y Gentoo en 2005, DokuWiki experimentó un rápido crecimiento en popularidad.</p>
 	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/raspberry-instalando-wordpress/">
-		<img class="thumbnail__image" src="/images/20180407_raspberry_wordpress.jpg" alt="Raspberry Instalando WordPress">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/raspberry-instalando-wordpress/" rel="bookmark">
-			Raspberry Instalando WordPress
-			</a>
-		</h2>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2018-04-07T00:00:00Z">2018-04-07</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/raspberry/" rel="category">Raspberry</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<h3 id="instalando-wordpress">Instalando WordPress</h3>
-<p>Al fin ha llegado el momento, se han acabado los preliminares y aquí es donde empieza la famosa instalación de WordPress en cinco minutos, tan sólo hay que introducir en nuestro navegador la ruta donde hemos copiado los archivos de instalación y seguir los pasos típicos.</p>
-<code>
-http://192.168.1.202/sherblog/
-</code>
-	</div>
 </article>
 </main>
 
@@ -549,7 +559,7 @@ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" wi
 		<a class="widget-taglist__link widget__link btn" href="/tags/jinja2/" title="Jinja2">Jinja2 (6)</a>
 		<a class="widget-taglist__link widget__link btn" href="/tags/keepass/" title="Keepass">Keepass (1)</a>
 		<a class="widget-taglist__link widget__link btn" href="/tags/linux/" title="Linux">Linux (9)</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/linux-mint/" title="Linux Mint">Linux Mint (3)</a>
+		<a class="widget-taglist__link widget__link btn" href="/tags/linux-mint/" title="Linux Mint">Linux Mint (4)</a>
 		<a class="widget-taglist__link widget__link btn" href="/tags/lisp/" title="Lisp">Lisp (2)</a>
 		<a class="widget-taglist__link widget__link btn" href="/tags/luanti/" title="Luanti">Luanti (1)</a>
 		<a class="widget-taglist__link widget__link btn" href="/tags/mantenimiento/" title="Mantenimiento">Mantenimiento (21)</a>

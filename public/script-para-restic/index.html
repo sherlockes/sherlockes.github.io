@@ -174,15 +174,24 @@
 
 ###################################################################
 #Script Name: restic-backup.sh
-#Description: Copia de seguridad 100% modular con Restic
+#Description: Copia de seguridad genérica con Restic (Multi-config)
 #Args: [Ruta al archivo de configuración] (Opcional)
 #Creation/Update: 20260518/20260611
 #Author: www.sherblog.es                                             
 #Email: sherlockes@gmail.com                               
 ###################################################################
 
-# 1. Cargar archivo de configuración del backup (Portabilidad total con $HOME)
-CONFIG_FILE=&#34;${1:-$HOME/.restic-backup}&#34;
+# 1. Cargar variables de entorno globales desde el archivo .env
+ENV_FILE=&#34;/home/sherlockes/.env&#34;
+if [ -f &#34;$ENV_FILE&#34; ]; then
+    source &#34;$ENV_FILE&#34;
+else
+    echo &#34;❌ Error: No se encuentra el archivo de entorno en $ENV_FILE&#34;
+    exit 1
+fi
+
+# 2. Cargar archivo de configuración del backup (Por argumento o por defecto)
+CONFIG_FILE=&#34;${1:-/home/sherlockes/.restic-backup}&#34;
 
 if [ -f &#34;$CONFIG_FILE&#34; ]; then
     source &#34;$CONFIG_FILE&#34;
@@ -191,20 +200,17 @@ else
     exit 1
 fi
 
-# 2. Inyección de variables de entorno para Rclone y Restic
-export RCLONE_CONFIG=&#34;$RCLONE_CONFIG_PATH&#34;
+# Configuración fija de Rclone e inyección de contraseña para Restic
+export RCLONE_CONFIG=&#34;/home/sherlockes/.config/rclone/rclone.conf&#34;
 export RESTIC_PASSWORD=&#34;$RESTIC_PASSWORD&#34;
 
 # Función para enviar notificaciones a Telegram
 enviar_telegram() {
     local mensaje=&#34;$1&#34;
-    # Solo envía si las variables de Telegram están configuradas en este archivo
-    if [ ! -z &#34;$TG_BOT_TOKEN&#34; ] &amp;&amp; [ ! -z &#34;$TG_CHAT_ID&#34; ]; then
-        curl -s -X POST &#34;https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage&#34; \
-            -d &#34;chat_id=${TG_CHAT_ID}&#34; \
-            -d &#34;parse_mode=Markdown&#34; \
-            -d &#34;text=${mensaje}&#34; &gt; /dev/null
-    fi
+    curl -s -X POST &#34;https://api.telegram.org/bot${TG_TEJELONSOS_BOT_TOKEN}/sendMessage&#34; \
+        -d &#34;chat_id=${TG_NOTIF_ID}&#34; \
+        -d &#34;parse_mode=Markdown&#34; \
+        -d &#34;text=${mensaje}&#34; &gt; /dev/null
 }
 
 # ==========================================
@@ -220,6 +226,9 @@ if [ $? -ne 0 ]; then
         exit 1
     fi
 fi
+
+echo &#34;Desbloqueando repositorio remoto si existen bloqueos obsoletos...&#34;
+sudo -E restic -r &#34;$REPO_REMOTE&#34; unlock
 
 echo &#34;Iniciando backup en REMOTO: $(date)&#34;
 sudo -E restic -r &#34;$REPO_REMOTE&#34; backup &#34;$BACKUP_SOURCE&#34; --exclude=&#34;*.mp3&#34; --exclude=&#34;*.mp4&#34;
@@ -248,6 +257,9 @@ if [ ! -f &#34;$REPO_LOCAL/config&#34; ]; then
     fi
 fi
 
+echo &#34;Desbloqueando repositorio local si existen bloqueos obsoletos...&#34;
+sudo -E restic -r &#34;$REPO_LOCAL&#34; unlock
+
 echo &#34;Iniciando backup en LOCAL: $(date)&#34;
 sudo -E restic -r &#34;$REPO_LOCAL&#34; backup &#34;$BACKUP_SOURCE&#34; --exclude=&#34;*.mp3&#34; --exclude=&#34;*.mp4&#34;
 
@@ -266,7 +278,7 @@ fi
 # NOTIFICACIÓN DE ÉXITO GENERAL
 # ==========================================
 echo &#34;Todos los backups completados con éxito: $(date)&#34;
-enviar_telegram &#34;🟢 *Backup Completado ($(hostname))*: Las copias de [$BACKUP_SOURCE] en LOCAL y REMOTO se han realizado y purgado correctamente.&#34;
+enviar_telegram &#34;🟢 *Backup Completado ($(hostname))*: Las copias de [$BACKUP_SOURCE] en LOCAL y REMOTO se han realizado correctamente.&#34;
 </code></pre>
 		</div>
 		<footer class="post__footer">
