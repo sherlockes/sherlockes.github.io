@@ -6,8 +6,15 @@
     <description>Recent content in Posts on Sherblog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://hugopreview.vps.sherblog.es/post/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Habilitar WOL en minipc con Ubuntu Server</title>
+      <link>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</guid>
+      <description>&lt;p&gt;He colocado un minipc con Ubuntu Server en el falso techo del pasillo a modo de servidor casero. Está conectado con cable a la red pero estoy teniendo problemas para despertarlo usando wake on lan.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Fallo del HDMI en Linux Mint</title>
       <link>https://hugopreview.vps.sherblog.es/fallo-del-hdmi-en-linux-mint/</link>
@@ -70,13 +77,6 @@
       <pubDate>Tue, 21 Apr 2026 00:00:00 +0000</pubDate>
       <guid>https://hugopreview.vps.sherblog.es/mi-post-instalaci%C3%B3n-de-linux-mint/</guid>
       <description>&lt;p&gt;Hay cientos de artículos sobre post-instalaciones de sistemas operativos. Este sólo pretendo que me sirva de guía para mi en las futuras instalaciones de linux Mint, aunque si le puede ayudar a alguien&amp;hellip;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Generador de contexto para IA</title>
-      <link>https://hugopreview.vps.sherblog.es/generador-de-contexto-para-ia/</link>
-      <pubDate>Wed, 08 Apr 2026 00:00:00 +0000</pubDate>
-      <guid>https://hugopreview.vps.sherblog.es/generador-de-contexto-para-ia/</guid>
-      <description>&lt;p&gt;El &amp;ldquo;vibe coding&amp;rdquo; se trata de mantener el flujo creativo y dejar que la IA se encargue de la carpintería pesada. Podemos definir este &lt;code&gt;context-engine.sh&lt;/code&gt; como un &amp;ldquo;acelerador de partículas&amp;rdquo; para este flujo.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

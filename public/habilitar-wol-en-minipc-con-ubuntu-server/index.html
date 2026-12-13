@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=443&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Habilitar WOL en minipc con Ubuntu Server - Sherblog</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="He creado Habilitar WOL en minipc con Ubuntu Server para compartir mis opiniones y conocimientos.">
+
+	
+	<meta name="twitter:card" content="summary_large_image"/>
+	<meta name="twitter:image" content="https://hugopreview.vps.sherblog.es//images/20261213_habilitar_wol_en_minipc_con_ubuntu_server_00.jpg" />
+	<meta name="twitter:title" content="Habilitar WOL en minipc con Ubuntu Server"/>
+	<meta name="twitter:description" content="He creado Habilitar WOL en minipc con Ubuntu Server para compartir mis opiniones y conocimientos."/>
+	<meta name="twitter:creator" content="@sherblogpro">
+	<meta name="twitter:site" content="https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/" />
+
+	
+	<meta property="og:type" content="article">
+	<meta property="og:locale" content="es_ES">
+	<meta property="og:site_name" content="Sherblog">
+	<meta property="og:locale" content="es_ES">
+	<meta property="og:title"   content="Habilitar WOL en minipc con Ubuntu Server">
+	<meta property="og:url" content="https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/">
+	<meta property="og:description" content="He creado Habilitar WOL en minipc con Ubuntu Server para compartir mis opiniones y conocimientos."/>
+
+	
+	
+	
+	
+	<meta property="og:image" content="https://hugopreview.vps.sherblog.es/images/20261213_habilitar_wol_en_minipc_con_ubuntu_server_00.jpg" />
+	
+	
+
+	
+	
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700">
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+	<link rel="shortcut icon" href="/favicon.ico">
+
+	
+	
+	
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Habilitar WOL en minipc con Ubuntu Server">
+  <meta name="twitter:description" content="He creado Habilitar WOL en minipc con Ubuntu Server para compartir mis opiniones y conocimientos.">
+
+	<div class="container">
+		<div class="logo">
+			<a class="logo__link" href="/" title="Sherblog" rel="home">
+				<div class="logo__title">Sherblog</div>
+				<div class="logo__tagline">Sólo mi forma de hacer las cosas...</div>
+			</a>
+		</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/post/computing/emacs/">
+				
+				<span class="menu__text">Emacs</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/computing/hugo/">
+				
+				<span class="menu__text">Hugo</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/computing/home_assistant/">
+				
+				<span class="menu__text">Home assistant</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/mis-v%C3%A9rtices-geod%C3%A9sicos/">
+				
+				<span class="menu__text">Mis vértices geodésicos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/computing/raspberry/">
+				
+				<span class="menu__text">Raspberry Pi desde cero</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/android/tasker/">
+				
+				<span class="menu__text">Tasker</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">Habilitar WOL en minipc con Ubuntu Server</h1>
+			<div class="post__meta meta">
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-12-13T00:00:00Z">2026-12-13</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/linux/" rel="category">Linux</a>, <a class="meta__link" href="/categories/sherver/" rel="category">Sherver</a>
+	</span>
+</div></div>
+		</header>
+		
+	<figure class="post__thumbnail thumbnail">
+		
+		<img class="thumbnail__image" src="/images/20261213_habilitar_wol_en_minipc_con_ubuntu_server_00.jpg" alt="Habilitar WOL en minipc con Ubuntu Server">
+		
+	</figure><div class="content post__content clearfix">
+			<p>He colocado un minipc con Ubuntu Server en el falso techo del pasillo a modo de servidor casero. Está conectado con cable a la red pero estoy teniendo problemas para despertarlo usando wake on lan.</p>
+<p>Tras una breve conversación con Gemini, he dado con la solución, para esto nos conectaremos al equipo via ssh y realizaremos las siguientes modificaciones:</p>
+<h3 id="1-activar-wol-en-este-momento">1. Activar WoL en este momento</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo ethtool -s enp2s0 wol g
+</span></span></code></pre></div><blockquote>
+<p>No mostrará nada en pantalla si todo va bien.</p>
+</blockquote>
+<hr>
+<h3 id="2-crear-el-archivo-para-que-siga-activado-tras-reiniciar">2. Crear el archivo para que siga activado tras reiniciar</h3>
+<p>La forma más clara es abrir el editor <code>nano</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nano /etc/systemd/network/10-enp2s0-wol.link
+</span></span></code></pre></div><p>Dentro del editor, pegamos exactamente este contenido:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Match]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">MACAddress</span><span style="color:#f92672">=</span><span style="color:#e6db74">00:e0:4c:4b:9e:8c</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Link]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">NamePolicy</span><span style="color:#f92672">=</span><span style="color:#e6db74">keep kernel database onboard slot path</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">AlternativeNamesPolicy</span><span style="color:#f92672">=</span><span style="color:#e6db74">database onboard slot path</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">MACAddressPolicy</span><span style="color:#f92672">=</span><span style="color:#e6db74">persistent</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">WakeOnLan</span><span style="color:#f92672">=</span><span style="color:#e6db74">magic</span>
+</span></span></code></pre></div><blockquote>
+<p>En la línea &ldquo;MACAddress=&rdquo; tendrás que pegar la MAC de la tarjeta de red que tiene el cable conectado.</p>
+</blockquote>
+<p>Para guardar y salir de <code>nano</code>:</p>
+<ul>
+<li>Pulsa <code>Ctrl + O</code> y luego <code>Enter</code> (para guardar).</li>
+<li>Pulsa <code>Ctrl + X</code> (para salir).</li>
+</ul>
+<hr>
+<h3 id="3-comprobar-que-quedó-bien">3. Comprobar que quedó bien</h3>
+<p>Ejecuta esto para verificarlo:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo ethtool enp2s0 | grep -i wake
+</span></span><span style="display:flex;"><span>cat /sys/class/net/enp2s0/device/power/wakeup
+</span></span><span style="display:flex;"><span>grep 02:00.0 /proc/acpi/wakeup
+</span></span></code></pre></div>
+		</div>
+		<footer class="post__footer">
+		  
+
+<div class="content post__content clearfix">
+    <h3>Otros de mís artículos que te pueden interesar</h3>
+    <ul>
+	    
+	    <li><a href="/script-para-restic/">Script para Restic</a></li>
+	    
+	    <li><a href="/unir-o-separar-en-varios-pdf-en-linux-desde-la-l%C3%ADnea-de-comandos/">Unir o separar en varios pdf en linux desde la línea de comandos</a></li>
+	    
+	    <li><a href="/cambiar-el-orden-de-los-elementos-del-grub/">Cambiar el orden de los elementos del grub</a></li>
+	    
+	    <li><a href="/extrayendo-la-portada-de-un-pdf/">Extrayendo la portada de un pdf</a></li>
+	    
+	    <li><a href="/backup-de-google-photos/">Backup de Google Photos</a></li>
+	    
+    </ul>
+</div>
+
+
+		  
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/bash/" rel="tag">bash</a>
+		</li>
+	</ul>
+</div>
+		</footer>
+	</article>
+</main>
+
+
+<nav class="pager flex">
+	<div class="pager__item pager__item--prev">
+		<a class="pager__link" href="/fallo-del-hdmi-en-linux-mint/" rel="prev">
+			<span class="pager__subtitle">«&thinsp;Anterior</span>
+			<p class="pager__title">Fallo del HDMI en Linux Mint</p>
+		</a>
+	</div>
+</nav>
+<div class="content post__content clearfix">
+  <h3>Comentarios</h3>
+  Atrás quedaron los tiempos de los comentarios en el propio blog. La ley de protección de datos y el spam pudieron con ellos. Ahora puedes plantearme cualquier duda, comentario o sugerencia en <a href="https://mas.to/@sherlockes">@sherlockes</a> en Mastodon o Telegram.
+</div>
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+		<div class="footer__copyright">
+		        &copy; 2026 Sherlockes.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+			</br>Esta obra está bajo una <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">licencia de Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional</a>.</br></br><a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Licencia de Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a>
+		</div>
+        <link rel="me" href="https://mas.to/@sherlockes">
+	</div>
+</footer>
+
+	</div>
+	<script async defer src="/js/menu.js"></script>
+	<script src="/js/custom.js"></script>
+	
+	<script>
+	 if (window.self !== window.top) {
+	     window.parent.postMessage({
+		 type: 'hugo-deck-navigate',
+		 path: window.location.pathname
+	     }, '*');
+
+	     window.addEventListener('message', function(event) {
+	         if (event.data && event.data.type === 'hugo-deck-scroll') {
+	             const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+	             window.scrollTo({
+	                 top: scrollHeight * event.data.percentage,
+	                 behavior: 'auto'
+	             });
+	         }
+	     });
+	 }
+	</script>
+	
+
+</body>
+</html>
