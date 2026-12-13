@@ -13,7 +13,7 @@ categories:
 - "sherver"
 tags:
 - "bash"
-draft: true
+draft: false
 weight: 5
 ---
 
