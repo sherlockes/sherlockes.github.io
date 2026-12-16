@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</loc>
     <lastmod>2026-12-13T00:00:00+00:00</lastmod>
   </url><url>
@@ -31,9 +34,6 @@
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/hugo-deck-2026/</loc>
     <lastmod>2026-05-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</loc>
-    <lastmod>2026-04-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/mi-post-instalaci%C3%B3n-de-linux-mint/</loc>
     <lastmod>2026-04-21T00:00:00+00:00</lastmod>
@@ -962,25 +962,34 @@
     <loc>https://hugopreview.vps.sherblog.es/raspberry-descargando-wordpress/</loc>
     <lastmod>2018-04-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/tags/bash/</loc>
-    <lastmod>2026-12-13T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://hugopreview.vps.sherblog.es/categories/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/categories/computing/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/tags/emacs/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/tags/lisp/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/post/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/tags/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/tags/bash/</loc>
     <lastmod>2026-12-13T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/categories/linux/</loc>
     <lastmod>2026-12-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/post/</loc>
-    <lastmod>2026-12-13T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/</loc>
-    <lastmod>2026-12-13T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://hugopreview.vps.sherblog.es/categories/sherver/</loc>
-    <lastmod>2026-12-13T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/tags/</loc>
     <lastmod>2026-12-13T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/linux-mint/</loc>
@@ -1003,9 +1012,6 @@
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/zigbee/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/categories/computing/</loc>
-    <lastmod>2026-10-28T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/google-drive/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
@@ -1054,12 +1060,6 @@
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/hugo/</loc>
     <lastmod>2026-05-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/tags/emacs/</loc>
-    <lastmod>2026-04-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/tags/lisp/</loc>
-    <lastmod>2026-04-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/autoinsert/</loc>
     <lastmod>2026-04-12T00:00:00+00:00</lastmod>

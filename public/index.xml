@@ -6,8 +6,15 @@
     <description>Recent content on Sherblog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://hugopreview.vps.sherblog.es/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Mi nuevo init.el en 2026</title>
+      <link>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</guid>
+      <description>&lt;p&gt;Han pasado ya más de 8 años desde que empecé mis andaduras con &lt;a href=&#34;https://www.gnu.org/software/emacs/&#34;&gt;Emacs&lt;/a&gt;. Durante todo este tiempo mi archivo de configuración había ido creciendo a base de parches y funciones sueltas hasta volverse difícil de mantener. Ahora lo he reconstruido desde cero sobre &lt;strong&gt;Emacs 30&lt;/strong&gt; con una base moderna, limpia y compatible, manteniendo casi todo lo valioso del sistema antiguo y añadiendo nuevas características.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Habilitar WOL en minipc con Ubuntu Server</title>
       <link>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</link>
@@ -70,13 +77,6 @@
       <pubDate>Tue, 09 Jun 2026 00:00:00 +0000</pubDate>
       <guid>https://hugopreview.vps.sherblog.es/sincronizar-configuraci%C3%B3n-ssh-en-linux/</guid>
       <description>&lt;p&gt;Sincronizando configuración de los host de ssh en linux gracias a un repositorio privado de github y la inestimable ayuda del script &lt;a href=&#34;https://github.com/sherlockes/SherloScripts/blob/master/bash/gitsync.sh&#34;&gt;gitsync.sh&lt;/a&gt;.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Hugo Deck 2026</title>
-      <link>https://hugopreview.vps.sherblog.es/hugo-deck-2026/</link>
-      <pubDate>Thu, 07 May 2026 00:00:00 +0000</pubDate>
-      <guid>https://hugopreview.vps.sherblog.es/hugo-deck-2026/</guid>
-      <description>&lt;p&gt;No se si será la última, lo que es seguro que es la más sencilla y potente forma que hasta ahora he utilizado para actualizar el contenido de mi blog.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

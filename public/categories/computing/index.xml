@@ -6,8 +6,15 @@
     <description>Recent content in Computing on Sherblog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Wed, 28 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://hugopreview.vps.sherblog.es/categories/computing/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Mi nuevo init.el en 2026</title>
+      <link>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</guid>
+      <description>&lt;p&gt;Han pasado ya más de 8 años desde que empecé mis andaduras con &lt;a href=&#34;https://www.gnu.org/software/emacs/&#34;&gt;Emacs&lt;/a&gt;. Durante todo este tiempo mi archivo de configuración había ido creciendo a base de parches y funciones sueltas hasta volverse difícil de mantener. Ahora lo he reconstruido desde cero sobre &lt;strong&gt;Emacs 30&lt;/strong&gt; con una base moderna, limpia y compatible, manteniendo casi todo lo valioso del sistema antiguo y añadiendo nuevas características.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Pidiendo ayuda Auto &#43;</title>
       <link>https://hugopreview.vps.sherblog.es/pidiendo-ayuda-auto-/</link>
@@ -49,13 +56,6 @@
       <pubDate>Thu, 07 May 2026 00:00:00 +0000</pubDate>
       <guid>https://hugopreview.vps.sherblog.es/hugo-deck-2026/</guid>
       <description>&lt;p&gt;No se si será la última, lo que es seguro que es la más sencilla y potente forma que hasta ahora he utilizado para actualizar el contenido de mi blog.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Mi nuevo init.el en 2026</title>
-      <link>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</link>
-      <pubDate>Sun, 26 Apr 2026 00:00:00 +0000</pubDate>
-      <guid>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</guid>
-      <description>&lt;p&gt;Han pasado ya más de 8 años desde que empecé mis andaduras con &lt;a href=&#34;https://www.gnu.org/software/emacs/&#34;&gt;Emacs&lt;/a&gt;. Durante todo este tiempo mi archivo de configuración había ido creciendo a base de parches y funciones sueltas hasta volverse difícil de mantener. Ahora lo he reconstruido desde cero sobre &lt;strong&gt;Emacs 30&lt;/strong&gt; con una base moderna, limpia y compatible, manteniendo casi todo lo valioso del sistema antiguo y añadiendo nuevas características.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Creación de un post de Hugo desde emacs</title>
