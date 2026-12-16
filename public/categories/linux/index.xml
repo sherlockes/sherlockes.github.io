@@ -6,8 +6,15 @@
     <description>Recent content in Linux on Sherblog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://hugopreview.vps.sherblog.es/categories/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Habilitar WOL en minipc con Ubuntu Server</title>
+      <link>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</guid>
+      <description>&lt;p&gt;He colocado un minipc con Ubuntu Server en el falso techo del pasillo a modo de servidor casero. Está conectado con cable a la red pero estoy teniendo problemas para despertarlo usando wake on lan.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Fallo del HDMI en Linux Mint</title>
       <link>https://hugopreview.vps.sherblog.es/fallo-del-hdmi-en-linux-mint/</link>
@@ -70,13 +77,6 @@
       <pubDate>Mon, 07 Jan 2019 00:00:00 +0000</pubDate>
       <guid>https://hugopreview.vps.sherblog.es/redimensionar-im%C3%A1genes-desde-la-l%C3%ADnea-de-comandos/</guid>
       <description>&lt;p&gt;Hace unos días me encontré con un problema a la hora de mandar imprimir unas fotografías y es que dentro de las seleccionadas había diversos tamaños por lo que tuve que igualarlas.&lt;/p&gt;&#xA;&lt;p&gt;Si solo fueran unas pocas fotos no me hubiera planteado &amp;ldquo;automatizar&amp;rdquo; la tarea pero al tratarse de casi cien fotografías me da pereza hacerlo una a una manualmente mediante.&lt;/p&gt;&#xA;&lt;p&gt;Habitualmente uso Gimp para el retoque y ajuste de imágenes. Este potente software libre dispone de un modo de procesamiento de imágenes por lotes del que no cuesta mucho encontrar información pero que tiene una curva de aprendizaje demasiado fuerte para lo que ahora necesito.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Desactivar el TouchPad en Linux Mint</title>
-      <link>https://hugopreview.vps.sherblog.es/desactivar-el-touchpad-en-linux-mint/</link>
-      <pubDate>Sun, 18 Feb 2018 00:00:00 +0000</pubDate>
-      <guid>https://hugopreview.vps.sherblog.es/desactivar-el-touchpad-en-linux-mint/</guid>
-      <description>&lt;h3 id=&#34;el-problema-mis-dedos8230&#34;&gt;El problema, mis dedos…&lt;/h3&gt;&#xA;&lt;p&gt;En mi vuelta a linux, llevo unos días trabajando en un portátil y todavía no estoy muy acostumbrado a trabajar sobre el teclado con las manos tan juntas. Uno de los problemas con los que me encuentro es que los dedos gordos hay momentos en los que me rozan con el TouchPad y llegan a mover el cursor de posición, pudiendo cambiar el punto de inserción de texto o incluso borrar parte de lo ya escrito. No es un gran problema, pero hay veces que llega a ser molesto por la pérdida de tiempo o incluso información.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

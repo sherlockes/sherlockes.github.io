@@ -6,8 +6,15 @@
     <description>Recent content in Sherver on Sherblog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Sun, 28 Jun 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://hugopreview.vps.sherblog.es/categories/sherver/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Habilitar WOL en minipc con Ubuntu Server</title>
+      <link>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</guid>
+      <description>&lt;p&gt;He colocado un minipc con Ubuntu Server en el falso techo del pasillo a modo de servidor casero. Está conectado con cable a la red pero estoy teniendo problemas para despertarlo usando wake on lan.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Sherlocate, una app de seguimiento</title>
       <link>https://hugopreview.vps.sherblog.es/sherlocate-una-app-de-seguimiento/</link>
@@ -70,13 +77,6 @@
       <pubDate>Wed, 27 Mar 2019 00:00:00 +0000</pubDate>
       <guid>https://hugopreview.vps.sherblog.es/primeros-pasos-con-zerotier/</guid>
       <description>&lt;h2 id=&#34;la-situación&#34;&gt;La situación.&lt;/h2&gt;&#xA;&lt;p&gt;Hace unos días que vengo teniendo problemas con la conexión VPN (&lt;a href=&#34;https://hugopreview.vps.sherblog.es/raspberry-servidor-vpn/&#34;&gt;Servidor VPN&lt;/a&gt;) que utilizo para conectarme a la red de mi casa cuando estoy en movilidad. Parece que el problema no está en el servidor VPN que corre sobre la Raspberry B+ ni en el cliente de &lt;a href=&#34;https://play.google.com/store/apps/details?id=de.blinkt.openvpn&amp;amp;hl=es&#34;&gt;openvpn&lt;/a&gt; que utilizo en mi terminal Android, pero no ha sido fácil llegar a esta conclusión. Después de varias pruebas y de mucho tiempo funcionando de un día para otro y sin tocar ninguna configurando el sistema ha dejado de funcionar.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Error al exportar base de datos de WordPress en Synology webStation</title>
-      <link>https://hugopreview.vps.sherblog.es/error-al-exportar-base-de-datos-de-wordpress-en-synology-webstation/</link>
-      <pubDate>Fri, 05 May 2017 00:00:00 +0000</pubDate>
-      <guid>https://hugopreview.vps.sherblog.es/error-al-exportar-base-de-datos-de-wordpress-en-synology-webstation/</guid>
-      <description>&lt;p&gt;Hace unos días que publiqué el &lt;a href=&#34;https://hugopreview.vps.sherblog.es/copia-de-seguridad-de-la-base-de-datos-de-wordpress/&#34;&gt;modo&lt;/a&gt; en el que hacía la copia de seguridad de la base de datos de WordPress desde el propio hosting hasta una unidad de Google Drive. Haciendo pruebas para alojar la web en el Nas de Synology me doy cuenta de que el &lt;a href=&#34;https://es.wordpress.org/plugins/wp-db-backup&#34;&gt;plugin&lt;/a&gt; para exportar la base de datos y enviarla por correo electrónico periódicamente no funciona.&lt;/p&gt;&#xA;&lt;p&gt;Pruebo con otros plugins similares y todos me dan el mismo error y tras unas pruebas y un poco de buceo por la red me doy cuenta que el problema reside en la incapacidad del servidor web para tratar los archivos comprimidos.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

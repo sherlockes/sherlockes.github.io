@@ -133,203 +133,216 @@
 		<img class="thumbnail__image" src="/images/20260425_new_init_el_00.jpg" alt="Mi nuevo init.el en 2026">
 		
 	</figure><div class="content post__content clearfix">
-			<p>Han pasado ya más de 8 años desde que empecé mis andaduras con Emacs. El archivo de configuración .emacs y arranque init.el ha crecido mucho durante todo este tiempo. Ahora lo he reconstruido sobre <strong>Emacs 30</strong> con una base moderna, limpia y compatible, manteniendo casi todo lo valioso del sistema antiguo y añadiendo nuevas características.</p>
-<hr>
-<p>Si ahora no tienes tiempo para seguir leyendo, puedes encontrar mi configuración en mi repositorio <a href="https://github.com/sherlockes/SherloScripts/tree/master/emacs">sherloscripts</a>. Sólo tienes que clonarlo en ~/Sherloscripts y ejecutar el archivo <code>install.sh</code>.</p>
-<blockquote>
-<p>Atención esto va a limpiar toda tu configuración de emacs existente en ~/.emacs.d aunque crea una copia de seguridad en otra carpeta.</p>
+			<p>Han pasado ya más de 8 años desde que empecé mis andaduras con <a href="https://www.gnu.org/software/emacs/">Emacs</a>. Durante todo este tiempo mi archivo de configuración había ido creciendo a base de parches y funciones sueltas hasta volverse difícil de mantener. Ahora lo he reconstruido desde cero sobre <strong>Emacs 30</strong> con una base moderna, limpia y compatible, manteniendo casi todo lo valioso del sistema antiguo y añadiendo nuevas características.</p>
+<p>Si ahora no tienes tiempo para seguir leyendo, puedes encontrar toda la configuración completa dentro de mi repositorio <a href="https://github.com/sherlockes/SherloScripts/tree/master/emacs">SherloScripts</a>. Solo tienes que clonarlo en <code>~/SherloScripts</code> y ejecutar el archivo <code>install.sh</code> que hay en la carpeta <code>emacs</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone https://github.com/sherlockes/SherloScripts.git ~/SherloScripts
+</span></span><span style="display:flex;"><span>cd ~/SherloScripts/emacs
+</span></span><span style="display:flex;"><span>./install.sh
+</span></span></code></pre></div><blockquote>
+<p><strong>Atención:</strong> el script <code>install.sh</code> sustituye tu configuración actual de <code>~/.emacs.d</code> creando los enlaces simbólicos a <code>init.el</code> y <code>early-init.el</code>, aunque antes hace automáticamente una copia de seguridad de lo que tuvieras en una carpeta con la fecha y hora (<code>~/.emacs.d.backup.*</code>).</p>
 </blockquote>
-<h1 id="1-arquitectura-general">1. Arquitectura general</h1>
-<h2 id="base-moderna">Base moderna</h2>
+<hr>
+<h2 id="1-arquitectura-general">1. Arquitectura general</h2>
+<h3 id="base-moderna">Base moderna</h3>
+<p>En el <a href="/mi-archivo-de-configuraci%C3%B3n-en-emacs/">artículo anterior sobre mi configuración</a> todavía tiraba de <code>.emacs</code> + <code>package.el</code> y una función casera para ir instalando paquetes en el arranque. En esta nueva versión he pasado a un esquema mucho más limpio y reproducible:</p>
 <ul>
-<li>GNU Emacs</li>
-<li>gestor de paquetes straight.el,</li>
-<li>configuración declarativa con use-package</li>
+<li><strong>GNU Emacs 30:</strong> aprovechamiento de las mejoras de rendimiento y características nativas de la versión actual.</li>
+<li><strong><code>straight.el</code> como gestor de paquetes:</strong> en lugar de depender de los repositorios clásicos de <code>package.el</code>, <code>straight.el</code> clona e instala cada paquete directamente desde Git, evitando desajustes entre equipos.</li>
+<li><strong>Configuración declarativa con <code>use-package</code>:</strong> cada paquete queda encapsulado en su propio bloque junto a sus variables, hooks y atajos de teclado, lo que hace mucho más fácil leer, depurar o desactivar cualquier parte de la configuración.</li>
 </ul>
-<h2 id="inicio-optimizado">Inicio optimizado</h2>
+<h3 id="inicio-optimizado">Inicio optimizado</h3>
+<p>Uno de los objetivos principales de esta limpieza era reducir al mínimo el tiempo que tarda Emacs en estar listo para escribir:</p>
 <ul>
-<li><code>early-init.el</code></li>
-<li>arranque maximizado</li>
-<li>carga rápida (Ajuste inicial de gc-cons-threshold y tiempo de arranque)</li>
-<li>interfaz limpia desde el inicio</li>
+<li><strong><code>early-init.el</code>:</strong> archivo que Emacs carga antes incluso de dibujar la ventana gráfica. Aquí desactivo <code>package-enable-at-startup</code> (para que no compita con <code>straight.el</code>), elimino de raíz la barra de menús, la barra de herramientas y las barras de desplazamiento, y evito redimensionados innecesarios al arrancar.</li>
+<li><strong>Arranque maximizado:</strong> desde <code>early-init.el</code> fuerzo el marco inicial a pantalla completa para no ver parpadeos ni cambios de tamaño al abrir.</li>
+<li><strong>Control de memoria en la carga:</strong> durante el arranque subo <code>gc-cons-threshold</code> al máximo para evitar recolecciones de basura mientras se cargan los paquetes y, una vez terminado el inicio, lo devuelvo a un valor razonable mostrando en <code>*Messages*</code> el tiempo exacto de arranque.</li>
 </ul>
-<h2 id="sincronización-inteligente">Sincronización inteligente</h2>
-<p>Tengo un carpeta de dotfiles sincronizados para el uso por los diferentes equipos:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/dotfiles/emacs/.emacs.d/
-</span></span></code></pre></div><p>Esta carpeta contiene solo:</p>
+<h3 id="sincronización-inteligente">Sincronización inteligente</h3>
+<p>Como trabajo con varios ordenadores, no tiene sentido sincronizar los paquetes compilados ni las cachés entre máquinas distintas. Por eso he separado por completo lo que se comparte de lo que es local de cada equipo.</p>
+<p>En el repositorio sincronizado mediante Git solo guardo los archivos de configuración propios:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/SherloScripts/emacs/.emacs.d/
+</span></span></code></pre></div><p>Esta carpeta contiene únicamente:</p>
 <ul>
-<li><code>init.el</code></li>
-<li><code>early-init.el</code></li>
-<li>snippets</li>
-<li>bookmarks</li>
+<li><code>init.el</code>: configuración principal.</li>
+<li><code>early-init.el</code>: ajustes tempranos de interfaz y rendimiento.</li>
+<li><code>snippets/</code>: mis plantillas personalizadas para Yasnippet.</li>
+<li><code>bookmarks</code>: marcadores sincronizados entre equipos.</li>
 </ul>
-<p>Por otro lado, en lahay otra carpeta local en cada equipo:</p>
+<p>Por otro lado, en cada equipo queda la carpeta local:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/.emacs.d/
-</span></span></code></pre></div><p>Que contiene solo caché, builds y datos temporales.</p>
+</span></span></code></pre></div><p>Aquí viven exclusivamente los enlaces simbólicos hacia <code>init.el</code> y <code>early-init.el</code>, los repositorios clonados por <code>straight.el</code>, las compilaciones locales y los archivos temporales o de historial.</p>
 <hr>
-<h1 id="2-interfaz-y-experiencia-de-uso">2. Interfaz y experiencia de uso</h1>
-<h2 id="arranque">Arranque</h2>
-<p>Emacs abre:</p>
+<h2 id="2-interfaz-y-experiencia-de-uso">2. Interfaz y experiencia de uso</h2>
+<p>En la parte visual apuesto por el tema <code>doom-one</code> (<code>doom-themes</code>), tipografía <code>DejaVu Sans Mono</code>, resaltado de la línea actual y un cursor tipo barra fija sin parpadeo. Además, activo <code>which-key</code> para que, si empiezo a pulsar un atajo y dudo, Emacs me muestre en la parte inferior todas las combinaciones posibles.</p>
+<h3 id="arranque">Arranque</h3>
+<p>Nada más abrir, Emacs se presenta maximizado y con la pantalla dividida verticalmente en dos ventanas:</p>
+<h4 id="izquierda-dashboard">Izquierda: <code>dashboard</code></h4>
+<p>Panel inicial limpio con acceso rápido a:</p>
 <ul>
-<li>maximizado</li>
-<li>pantalla dividida verticalmente</li>
+<li><strong>Archivos recientes</strong> (los últimos 10 ficheros abiertos gracias a <code>recentf</code> y <code>savehist</code>).</li>
+<li><strong>Marcadores sincronizados</strong> (<code>bookmarks</code>), incluyendo rutas remotas dinámicas por SSH/TRAMP que detectan automáticamente si el servidor responde en red local o a través de ZeroTier.</li>
+<li><strong>Recordatorio superior</strong> con los atajos de teclado principales para tenerlos siempre a la vista.</li>
 </ul>
-<h3 id="izquierda">Izquierda:</h3>
-<p>dashboard con:</p>
-<ul>
-<li>archivos recientes</li>
-<li>bookmarks sincronizados</li>
-<li>texto informativo con atajos principales</li>
-</ul>
-<h3 id="derecha">Derecha:</h3>
-<p>buffer <code>*Messages*</code></p>
-<h2 id="atajo-rápido">Atajo rápido</h2>
+<h4 id="derecha-messages">Derecha: <code>*Messages*</code></h4>
+<p>Buffer de mensajes del sistema para comprobar de un vistazo que los repositorios personales se han actualizado sin errores, los paquetes se han cargado bien y cuánto ha tardado el arranque.</p>
+<h3 id="atajo-rápido">Atajo rápido</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>C-&lt;escape&gt;
-</span></span></code></pre></div><p>reabre dashboard inteligentemente:</p>
-<ul>
-<li>dashboard izquierda</li>
-<li>buffer actual derecha</li>
-</ul>
+</span></span></code></pre></div><p>Si en medio de una sesión he cerrado o movido ventanas, esta combinación reconstruye la vista dividida de forma inteligente: coloca de nuevo el <code>*dashboard*</code> actualizado en la ventana izquierda y mantiene en la derecha el buffer con el que estaba trabajando en ese momento.</p>
 <hr>
-<h1 id="3-navegación-y-edición">3. Navegación y edición</h1>
-<h2 id="minibuffer-moderno">Minibuffer moderno</h2>
+<h2 id="3-navegación-y-edición">3. Navegación y edición</h2>
+<h3 id="minibuffer-moderno">Minibuffer moderno</h3>
+<p>Para moverme por comandos, archivos y búsquedas sigo confiando en el trío clásico que mejor se adapta a mi forma de trabajar:</p>
 <ul>
-<li>ivy</li>
-<li>counsel</li>
-<li>swiper</li>
+<li><strong><code>ivy</code>:</strong> motor ligero de autocompletado y filtrado en el minibuffer con contadores y soporte de buffers virtuales.</li>
+<li><strong><code>counsel</code>:</strong> versiones mejoradas de los comandos estándar de Emacs aprovechando el filtrado de Ivy.</li>
+<li><strong><code>swiper</code>:</strong> búsqueda interactiva dentro del buffer actual mostrando todas las coincidencias con su contexto en tiempo real.</li>
 </ul>
-<h2 id="atajos">Atajos</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>M-x        counsel-M-x
-</span></span><span style="display:flex;"><span>C-x C-f    abrir archivo mejorado
-</span></span><span style="display:flex;"><span>C-s        búsqueda Swiper
-</span></span><span style="display:flex;"><span>C-c s      ripgrep
-</span></span></code></pre></div><h2 id="dired-mejorado">Dired mejorado</h2>
+<h3 id="atajos">Atajos</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>M-x        counsel-M-x (ejecutar comandos con historial y búsqueda difusa)
+</span></span><span style="display:flex;"><span>C-x C-f    counsel-find-file (apertura y navegación rápida de archivos)
+</span></span><span style="display:flex;"><span>C-s        swiper (búsqueda dentro del buffer)
+</span></span><span style="display:flex;"><span>C-c s      counsel-rg (búsqueda de texto en proyectos usando ripgrep)
+</span></span><span style="display:flex;"><span>C-c r      replace-regexp (reemplazo con expresiones regulares)
+</span></span></code></pre></div><h3 id="dired-mejorado">Dired mejorado</h3>
+<p><code>dired</code> sigue siendo mi gestor de archivos de cabecera dentro de Emacs, ajustado para resultar cómodo desde el primer segundo:</p>
 <ul>
-<li>navegación cómoda</li>
-<li>directorios primero</li>
-<li>Oculta detalles por defecto</li>
-<li>Usa papelera al borrar</li>
-<li>Configuración integrada con use-package.</li>
-<li>Navegación con M-<up>, M-<down>, M-o.</li>
+<li><strong>Listados legibles y ordenados:</strong> mediante <code>-alh --group-directories-first</code> muestra tamaños humanos y coloca siempre las carpetas arriba.</li>
+<li><strong>Oculta detalles por defecto:</strong> activa <code>dired-hide-details-mode</code> al entrar para ver solo los nombres sin ruido de permisos ni fechas (se alterna al instante con <code>M-o</code>).</li>
+<li><strong>Usa la papelera al borrar:</strong> con <code>delete-by-moving-to-trash</code> evito borrados irreversibles por error.</li>
+<li><strong>Integrado con <code>use-package</code>:</strong> configuración limpia usando el paquete integrado sin descargas extra.</li>
+<li><strong>Navegación rápida:</strong> <code>M-&lt;up&gt;</code> para subir al directorio padre, <code>M-&lt;down&gt;</code> para entrar en el archivo o carpeta y <code>M-o</code> para mostrar u ocultar detalles.</li>
 </ul>
-<h2 id="gestión-de-buffers">Gestión de buffers</h2>
+<h3 id="gestión-de-buffers">Gestión de buffers</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>C-x C-b
-</span></span></code></pre></div><p>abre <code>ibuffer</code></p>
-<h2 id="shell-rápida">Shell rápida</h2>
+</span></span></code></pre></div><p>En lugar del listado clásico, abre <code>ibuffer</code> con modo experto activado para filtrar, agrupar y cerrar buffers abiertos sin confirmaciones innecesarias.</p>
+<h3 id="shell-rápida">Shell rápida</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>C-c t
-</span></span></code></pre></div><hr>
-<h1 id="4-escritura-y-texto">4. Escritura y texto</h1>
-<h2 id="ortografía">Ortografía</h2>
+</span></span></code></pre></div><p>Abre un nuevo buffer de <code>*shell*</code> directamente en la ventana activa en la que me encuentro, sin partir ni descolocar el resto del espacio de trabajo.</p>
+<hr>
+<h2 id="4-escritura-y-texto">4. Escritura y texto</h2>
+<p>Para escribir cómodo en prosa activo <code>delete-selection-mode</code> (al seleccionar un bloque y escribir lo sustituye como en cualquier editor moderno) y <code>whole-line-or-region</code>, que permite copiar o cortar la línea actual sin tener que seleccionarla primero. También mantengo mi función de actualización automática de fechas al guardar (<code>before-save-hook</code>), adaptada para respetar tanto mis cabeceras antiguas como las nuevas en archivos <code>.sh</code>, <code>.md</code>, <code>.el</code> y <code>.org</code>.</p>
+<h3 id="ortografía">Ortografía</h3>
+<p>Basado en <code>flyspell</code> (tal y como conté en su día en el artículo sobre <a href="/comprobaci%C3%B3n-ortogr%C3%A1fica-en-emacs/">corrector ortográfico en Emacs</a>):</p>
 <ul>
-<li>español por defecto</li>
-<li>cambio ES/EN</li>
+<li><strong>Español por defecto:</strong> el diccionario inicial arranca siempre en castellano.</li>
+<li><strong>Cambio rápido ES/EN:</strong> con un solo toque alterno entre español e inglés cuando redacto notas técnicas o código mezclado.</li>
 </ul>
 <p>Atajos:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>F5   flyspell on/off
-</span></span><span style="display:flex;"><span>F7   cambiar diccionario
-</span></span></code></pre></div><h2 id="activación-automática-en">Activación automática en:</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>F5   activar o desactivar flyspell en el buffer actual
+</span></span><span style="display:flex;"><span>F7   alternar diccionario entre español e inglés
+</span></span></code></pre></div><h3 id="activación-automática">Activación automática</h3>
+<p>Para no tener que acordarme de encenderlo cada vez que empiezo a redactar, <code>flyspell-mode</code> se activa automáticamente mediante hooks al abrir cualquier archivo en modo:</p>
 <ul>
-<li>Org</li>
-<li>Markdown</li>
+<li><strong>Org</strong> (<code>org-mode-hook</code>)</li>
+<li><strong>Markdown</strong> (<code>markdown-mode-hook</code>)</li>
 </ul>
-<h2 id="líneas-suaves">Líneas suaves</h2>
+<h3 id="líneas-suaves">Líneas suaves</h3>
 <ul>
-<li><code>visual-line-mode</code></li>
+<li><strong><code>visual-line-mode</code>:</strong> activado globalmente para que los párrafos largos se ajusten visualmente al ancho de la ventana sin partir las líneas reales del archivo con saltos artificiales.</li>
 </ul>
 <hr>
-<h1 id="5-snippets-y-plantillas">5. Snippets y plantillas</h1>
-<h2 id="yasnippet">yasnippet</h2>
+<h2 id="5-snippets-y-plantillas">5. Snippets y plantillas</h2>
+<h3 id="yasnippet">Yasnippet</h3>
+<p>Para no repetir cabeceras ni estructuras cada vez que creo un archivo nuevo utilizo <code>yasnippet</code> junto a la colección base de <code>yasnippet-snippets</code>:</p>
 <ul>
-<li>Directorio de snippets definido en my/snippets-dir.</li>
-<li>yasnippet y yasnippet-snippets configurados.</li>
-<li>Plantilla .sh vía snippet script.</li>
-<li>Plantilla de posts Markdown vía snippet post.</li>
+<li><strong>Carpeta centralizada:</strong> el directorio propio queda definido en la variable <code>my/snippets-dir</code>.</li>
+<li><strong>Carga global:</strong> disponible en cualquier modo desde que arranca Emacs.</li>
+<li><strong>Plantilla para scripts <code>.sh</code>:</strong> expande automáticamente el snippet <code>script</code> con la estructura estándar de mis utilidades en Bash.</li>
+<li><strong>Plantilla para artículos del blog:</strong> expande el snippet <code>post</code> con todo el front matter de Hugo listo para rellenar.</li>
 </ul>
-<p>Snippets cargados desde:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/dotfiles/emacs/.emacs.d/snippets/
-</span></span></code></pre></div><h2 id="auto-insert">Auto-insert</h2>
-<h3 id="scripts-sh">Scripts <code>.sh</code></h3>
-<p>Al crear nuevo archivo:</p>
+<p>Snippets personales cargados desde:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/SherloScripts/emacs/.emacs.d/snippets/
+</span></span></code></pre></div><h3 id="auto-insert">Auto-insert</h3>
+<p>Combinando <code>autoinsert</code> con <code>find-file-hook</code> consigo que al abrir un archivo nuevo y vacío Emacs haga todo el trabajo inicial sin preguntar:</p>
+<h4 id="scripts-sh">Scripts <code>.sh</code></h4>
+<p>Al crear un nuevo archivo <code>.sh</code> vacío se inserta automáticamente:</p>
 <ul>
-<li>shebang</li>
-<li>nombre archivo</li>
-<li>fecha</li>
-<li>estructura inicial</li>
+<li>La línea <em>shebang</em> (<code>#!/bin/bash</code>).</li>
+<li>El nombre del archivo.</li>
+<li>La fecha actual.</li>
+<li>La estructura inicial comentada.</li>
 </ul>
-<p>Y al guardar:</p>
-<ul>
-<li>permisos ejecutables automáticos</li>
-</ul>
-<h3 id="markdown-blog">Markdown blog</h3>
-<p>Archivos nuevos dentro del repo del blog usan snippet:</p>
+<p>Y al guardarlo (<code>after-save-hook</code>), Emacs detecta que es un <code>.sh</code> y le asigna automáticamente permisos de ejecución (<code>chmod 755</code>), evitando el clásico paso manual por terminal.</p>
+<h4 id="markdown-del-blog">Markdown del blog</h4>
+<p>Si el archivo <code>.md</code> vacío se crea dentro de la carpeta del repositorio del blog (<code>~/sherlockes.github.io</code>), Emacs activa <code>markdown-mode</code> y expande de forma automática el snippet:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>post
 </span></span></code></pre></div><hr>
-<h1 id="6-git-y-multi-pc-workflow">6. Git y multi-PC workflow</h1>
-<h2 id="pull-automático-al-arrancar">Pull automático al arrancar</h2>
-<p>Sincroniza repos personales:</p>
+<h2 id="6-git-y-flujo-multi-pc">6. Git y flujo multi-PC</h2>
+<p>Uno de los pilares de trabajar desde distintos ordenadores es olvidarse de si dejé algo sin subir o sin bajar la última versión.</p>
+<h3 id="pull-automático-al-arrancar">Pull automático al arrancar</h3>
+<p>En <code>emacs-startup-hook</code> se ejecuta un <code>git pull --ff-only</code> seguro sobre mis tres repositorios personales (y si alguno no existe aún en un equipo nuevo, dispongo de una función para clonarlo):</p>
 <ul>
-<li>SherloScripts (Colección de scripts)</li>
-<li>Blog (<a href="https://www.sherblog.es">www.sherblog.es</a>)</li>
-<li>Brain (Base de conocimiento)</li>
+<li><strong>SherloScripts:</strong> colección de scripts y esta propia configuración de Emacs.</li>
+<li><strong>Blog:</strong> el repositorio de <a href="https://sherblog.es">www.sherblog.es</a>.</li>
+<li><strong>Brain:</strong> mi base de conocimiento personal en Org-roam.</li>
 </ul>
-<h2 id="guardado-inteligente">Guardado inteligente</h2>
-<p>Al guardar archivos dentro de esos repos:</p>
+<h3 id="guardado-inteligente">Guardado inteligente</h3>
+<p>Al guardar cualquier archivo (<code>after-save-hook</code>) que esté dentro de uno de esos tres repositorios, Emacs comprueba a qué repo pertenece y ejecuta automáticamente:</p>
 <ul>
-<li><code>git add</code></li>
-<li>commit automático</li>
-<li>push automático</li>
+<li><code>git add .</code></li>
+<li><code>git commit</code> con el nombre del archivo modificado.</li>
+<li><code>git push</code> al remoto.</li>
 </ul>
-<p>Ideal para trabajar desde varios PCs.</p>
+<p>Es una forma comodísima de cambiar de equipo sabiendo que todo lo que he guardado en Emacs ya está sincronizado en GitHub sin tener que salir del editor.</p>
 <hr>
-<h1 id="7-sistema-personal-de-conocimiento">7. Sistema personal de conocimiento</h1>
-<h2 id="org-mode-completo">Org Mode completo</h2>
+<h2 id="7-sistema-personal-de-conocimiento">7. Sistema personal de conocimiento</h2>
+<h3 id="org-mode-completo">Org Mode completo</h3>
+<p>Configurado sobre el <code>org-mode</code> integrado con indentación visual limpia (<code>org-startup-indented</code>), ocultación de marcadores de énfasis (<code>*negrita*</code>, <code>/cursiva/</code>), seguimiento de enlaces con <code>Enter</code> y <strong>Org Babel</strong> listo para ejecutar bloques de código directamente dentro de las notas:</p>
 <ul>
-<li>bloques de código</li>
-<li>Python / Shell en Babel</li>
-<li>edición mejorada</li>
+<li><strong>Resaltado nativo</strong> dentro de los bloques <code>#+begin_src</code>.</li>
+<li><strong>Python (<code>python3</code>) y Shell</strong> habilitados sin confirmación previa para experimentar y documentar rápido.</li>
+<li><strong>Edición mejorada</strong> orientada a mantener apuntes técnicos vivos.</li>
 </ul>
-<h2 id="org-roam">Org-roam</h2>
-<p>Repositorio de notas:</p>
+<h3 id="org-roam">Org-roam</h3>
+<p>Mi segundo cerebro sigue creciendo sobre <code>org-roam</code>, con la base de datos SQLite y todas las notas sincronizadas dentro de:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/brain/org-files/
-</span></span></code></pre></div><h2 id="funciones-activas">Funciones activas</h2>
+</span></span></code></pre></div><h3 id="funciones-activas">Funciones activas</h3>
 <ul>
-<li>buscar nodos</li>
-<li>insertar enlaces</li>
-<li>capturar notas</li>
-<li>graph</li>
-<li>backlinks</li>
+<li><strong>Buscar nodos (<code>org-roam-node-find</code>):</strong> filtrado instantáneo de notas por título y etiquetas, excluyendo automáticamente aquellas marcadas con el tag <code>trash</code>.</li>
+<li><strong>Insertar enlaces (<code>org-roam-node-insert</code>):</strong> enlaza una nota existente o crea una nueva sobre la marcha con plantilla predefinida.</li>
+<li><strong>Capturar notas (<code>org-roam-capture</code>):</strong> toma rápida de apuntes sin perder el contexto.</li>
+<li><strong>Panel de backlinks (<code>org-roam-buffer-toggle</code>):</strong> muestra qué otras notas apuntan a la que estoy leyendo.</li>
+<li><strong>Etiquetado híbrido (<code>C-c n t</code>):</strong> función propia que lee las etiquetas ya existentes en la base de datos de Org-roam y permite elegirlas desde Ivy para no duplicar nombres.</li>
 </ul>
-<h2 id="atajos-1">Atajos</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>C-c n f   buscar nota
-</span></span><span style="display:flex;"><span>C-c n i   insertar nodo
-</span></span><span style="display:flex;"><span>C-c n g   graph
-</span></span></code></pre></div><h2 id="visualización">Visualización</h2>
-<p>org-roam-ui</p>
+<h3 id="atajos-1">Atajos</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>C-c n f   buscar o crear nota
+</span></span><span style="display:flex;"><span>C-c n i   insertar enlace a un nodo
+</span></span><span style="display:flex;"><span>C-c n c   capturar nota rápida
+</span></span><span style="display:flex;"><span>C-c n l   mostrar/ocultar panel de backlinks
+</span></span><span style="display:flex;"><span>C-c n t   añadir etiqueta existente
+</span></span><span style="display:flex;"><span>C-c n g   abrir grafo clásico
+</span></span></code></pre></div><h3 id="visualización">Visualización</h3>
+<p>Para explorar de forma visual las conexiones entre notas utilizo <code>org-roam-ui</code> sincronizado con el tema de Emacs y actualizado al guardar:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>F2
 </span></span></code></pre></div><hr>
-<h1 id="8-blog-hugo-avanzado">8. Blog Hugo avanzado</h1>
-<h2 id="integración-con-hugo">Integración con Hugo</h2>
-<h2 id="posts-nuevos-desde-emacs">Posts nuevos desde Emacs</h2>
-<p>Plantilla automática con snippet.</p>
-<h2 id="nube-dinámica-de-categorías-y-tags">Nube dinámica de categorías y tags</h2>
-<p>Lee posts existentes y ofrece autocompletado para:</p>
+<h2 id="8-blog-hugo-avanzado">8. Blog Hugo avanzado</h2>
+<p>Además de usar ahora herramientas web como <a href="/hugo-deck-2026/">Hugo Deck</a>, sigo manteniendo dentro de <code>init.el</code> la integración completa para poder crear y editar artículos del blog directamente desde Emacs.</p>
+<h3 id="posts-nuevos-desde-emacs">Posts nuevos desde Emacs</h3>
+<p>En cuanto creo un archivo <code>.md</code> nuevo dentro del repositorio del blog, se lanza el snippet <code>post</code> con la cabecera YAML completa (título, fechas, <code>thumbnail</code> automático a partir del nombre del fichero, categoría y etiquetas) tal y como detallé en el artículo sobre <a href="/creaci%C3%B3n-de-un-post-de-hugo-desde-emacs/">creación de un post de Hugo desde Emacs</a>.</p>
+<h3 id="nube-dinámica-de-categorías-y-tags">Nube dinámica de categorías y tags</h3>
+<p>Para evitar el problema típico de acabar con etiquetas repetidas o escritas distinto (<code>Linux</code> vs <code>linux</code>), una pequeña función en Lisp recorre con <code>grep</code> los artículos existentes en <code>content/post</code>, normaliza los resultados a minúsculas y me ofrece un selector interactivo para:</p>
 <ul>
-<li>categorías</li>
-<li>etiquetas</li>
+<li><strong>Categoría:</strong> selección única (<code>completing-read</code>) o creación de una nueva si hace falta.</li>
+<li><strong>Etiquetas:</strong> selección múltiple separada por comas (<code>completing-read-multiple</code>).</li>
 </ul>
-<p>Muy potente para mantener consistencia del blog.</p>
+<p>De esta forma mantengo la coherencia de toda la taxonomía del blog sin tener que ir mirando artículos antiguos a mano.</p>
 <hr>
-<h1 id="9-atajos-globales-actuales">9. Atajos globales actuales</h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>F1   Reiniciar Emacs
-</span></span><span style="display:flex;"><span>F2   Org-roam UI
-</span></span><span style="display:flex;"><span>F5   Ortografía on/off
-</span></span><span style="display:flex;"><span>F7   Cambiar diccionario
-</span></span><span style="display:flex;"><span>C-ESC Dashboard
-</span></span><span style="display:flex;"><span>C-x C-b Ibuffer
-</span></span><span style="display:flex;"><span>C-c s Ripgrep
-</span></span><span style="display:flex;"><span>C-c t Shell
+<h2 id="9-atajos-globales-actuales">9. Atajos globales actuales</h2>
+<p>A modo de chuleta rápida, este es el resumen de las teclas de función y combinaciones globales que uso en el día a día:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>F1         Reiniciar Emacs (restart-emacs)
+</span></span><span style="display:flex;"><span>F2         Abrir/cerrar Org-roam UI
+</span></span><span style="display:flex;"><span>F5         Activar/desactivar ortografía (flyspell)
+</span></span><span style="display:flex;"><span>F7         Cambiar diccionario (español / inglés)
+</span></span><span style="display:flex;"><span>C-ESC      Reabrir dashboard a la izquierda
+</span></span><span style="display:flex;"><span>C-x C-b    Abrir Ibuffer
+</span></span><span style="display:flex;"><span>C-c s      Buscar en archivos con Ripgrep
+</span></span><span style="display:flex;"><span>C-c r      Reemplazar con expresiones regulares
+</span></span><span style="display:flex;"><span>C-c t      Abrir shell en la ventana actual
+</span></span><span style="display:flex;"><span>C-c n f    Buscar nodo en Org-roam
+</span></span><span style="display:flex;"><span>C-c n i    Insertar enlace a nodo en Org-roam
+</span></span><span style="display:flex;"><span>C-c n t    Añadir etiqueta existente en Org-roam
 </span></span></code></pre></div><hr>
-
+<p>En definitiva, una configuración mucho más ordenada que la que tenía hace unos años, rápida al arrancar y pensada para abrir Emacs en cualquier máquina y empezar a escribir sin pelearte con el entorno.</p>
 		</div>
 		<footer class="post__footer">
 		  

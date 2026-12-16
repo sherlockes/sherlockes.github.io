@@ -6,8 +6,15 @@
     <description>Recent content in Bash on Sherblog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Thu, 11 Jun 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://hugopreview.vps.sherblog.es/tags/bash/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Habilitar WOL en minipc con Ubuntu Server</title>
+      <link>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://hugopreview.vps.sherblog.es/habilitar-wol-en-minipc-con-ubuntu-server/</guid>
+      <description>&lt;p&gt;He colocado un minipc con Ubuntu Server en el falso techo del pasillo a modo de servidor casero. Está conectado con cable a la red pero estoy teniendo problemas para despertarlo usando wake on lan.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Script para Restic</title>
       <link>https://hugopreview.vps.sherblog.es/script-para-restic/</link>
@@ -70,13 +77,6 @@
       <pubDate>Tue, 25 Feb 2025 00:00:00 +0000</pubDate>
       <guid>https://hugopreview.vps.sherblog.es/configurar-wireguard-de-home-assistant-en-cliente-linux/</guid>
       <description>&lt;p&gt;Por su sencillez y efectividad, tengo instalado el servidor de &lt;a href=&#34;https://www.wireguard.com&#34;&gt;Wireguard&lt;/a&gt; como un complemento de &lt;a href=&#34;https://www.home-assistant.io&#34;&gt;Home Assistant&lt;/a&gt;. Esta es la forma de como he configurado un cliente linux para conectarse a la vpn desde el exterior de mi red local.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Instalación y configuración de Zerotier</title>
-      <link>https://hugopreview.vps.sherblog.es/instalaci%C3%B3n-y-configuraci%C3%B3n-de-zerotier/</link>
-      <pubDate>Tue, 26 Nov 2024 00:00:00 +0000</pubDate>
-      <guid>https://hugopreview.vps.sherblog.es/instalaci%C3%B3n-y-configuraci%C3%B3n-de-zerotier/</guid>
-      <description>&lt;p&gt;Hace más de cinco años que empecé a usar &lt;a href=&#34;https://www.zerotier.com&#34;&gt;Zerotier&lt;/a&gt; tal y como en su día expliqué en este &lt;a href=&#34;https://hugopreview.vps.sherblog.es/primeros-pasos-con-zerotier/&#34;&gt;artículo&lt;/a&gt; como consecuencia de un problema con los puertos del router. Ahora lo reedito con todo lo que he aprendido en este tiempo.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
