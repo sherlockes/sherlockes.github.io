@@ -46,11 +46,43 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 2
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      - name: Ensure 16:9 thumbnails exist
+        run: |
+          shopt -s nullglob
+          declare -A to_generate=()
+          for img in static/images/*00.jpg; do
+            base="${img%.*}"
+            ext="${img##*.}"
+            if [ ! -f "${base}_xl.${ext}" ]; then
+              to_generate["$img"]=1
+            fi
+          done
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            while IFS= read -r changed; do
+              if [[ "$changed" == static/images/*00.jpg && -f "$changed" ]]; then
+                to_generate["$changed"]=1
+              fi
+            done < <(git diff --name-only HEAD~1 HEAD -- 'static/images/*00.jpg')
+          fi
+          if [ ${#to_generate[@]} -gt 0 ]; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+            for img in "${!to_generate[@]}"; do
+              base="${img%.*}"
+              ext="${img##*.}"
+              tmp="${base}_temp.${ext}"
+              convert "$img" -bordercolor white -border 0x5 "$tmp"
+              height=$(identify -format "%h" "$tmp")
+              new_width=$(( height * 16 / 9 ))
+              convert "$tmp" -gravity center -background white -extent "${new_width}x${height}" "${base}_xl.${ext}"
+              rm -f "$tmp"
+            done
+          fi
       - name: Build with Hugo
         env:
           # For maximum backward compatibility with Hugo modules
