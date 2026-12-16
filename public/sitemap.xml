@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://hugopreview.vps.sherblog.es/bloquear-youtube-desde-ha-v%C3%ADa-adguard-home/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://hugopreview.vps.sherblog.es/mi-nuevo-init.el-en-2026/</loc>
     <lastmod>2026-12-16T00:00:00+00:00</lastmod>
   </url><url>
@@ -16,9 +19,6 @@
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/pidiendo-ayuda-auto-/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/bloquear-youtube-desde-ha-v%C3%ADa-adguard-home/</loc>
-    <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/sherlocate-una-app-de-seguimiento/</loc>
     <lastmod>2026-06-28T00:00:00+00:00</lastmod>
@@ -52,9 +52,6 @@
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/los-auriculares-qcy-que-he-usado/</loc>
     <lastmod>2026-02-13T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/youtube-y-twitch-a-podcast-en-docker/</loc>
-    <lastmod>2026-01-23T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/modificando-pi-hole-desde-home-assistant/</loc>
     <lastmod>2026-01-21T00:00:00+00:00</lastmod>
@@ -971,6 +968,12 @@
     <loc>https://hugopreview.vps.sherblog.es/tags/emacs/</loc>
     <lastmod>2026-12-16T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/categories/home-assistant/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/tags/home-assistant/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/lisp/</loc>
     <lastmod>2026-12-16T00:00:00+00:00</lastmod>
   </url><url>
@@ -981,6 +984,9 @@
     <lastmod>2026-12-16T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://hugopreview.vps.sherblog.es/tags/youtube/</loc>
     <lastmod>2026-12-16T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/bash/</loc>
@@ -998,12 +1004,6 @@
     <loc>https://hugopreview.vps.sherblog.es/post/computing/home_assistant/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/categories/home-assistant/</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/tags/home-assistant/</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/ikea/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
@@ -1015,9 +1015,6 @@
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/google-drive/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hugopreview.vps.sherblog.es/tags/youtube/</loc>
-    <lastmod>2026-10-12T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://hugopreview.vps.sherblog.es/tags/apps/</loc>
     <lastmod>2026-06-28T00:00:00+00:00</lastmod>

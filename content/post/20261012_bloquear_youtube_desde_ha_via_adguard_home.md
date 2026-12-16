@@ -1,6 +1,6 @@
 ---
 title: "Bloquear YouTube desde HA vía Adguard Home"
-date: "2026-10-12"
+date: "2026-12-16"
 creation: "2026-10-12"
 description: "He creado Bloquear YouTube desde HA vía Adguard Home para compartir mis opiniones y conocimientos."
 thumbnail: "images/20261012_bloquear_youtube_desde_ha_via_adguard_home_00.jpg"
@@ -115,8 +115,3 @@ tap_action:
 1. Pulsa la tarjeta creada en tu dashboard para ponerla en estado **ON** o **OFF**.
 2. Abre la pestaña **Filtros** > **Listas de bloqueo de DNS** en el panel web de AdGuard Home y recarga la página.
 3. Comprueba que el selector de activación de la lista cambia entre marcado (activo) y desmarcado (inactivo) según el estado del botón en Home Assistant.
-
-### Enlaces de interés
-- [enlace](www.sherblog.es)
-
-[link]: https://www.google.es

@@ -37,13 +37,6 @@
       <description>&lt;p&gt;El &amp;ldquo;vibe coding&amp;rdquo; se trata de mantener el flujo creativo y dejar que la IA se encargue de la carpintería pesada. Podemos definir este &lt;code&gt;context-engine.sh&lt;/code&gt; como un &amp;ldquo;acelerador de partículas&amp;rdquo; para este flujo.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Youtube y Twitch a Podcast en Docker</title>
-      <link>https://hugopreview.vps.sherblog.es/youtube-y-twitch-a-podcast-en-docker/</link>
-      <pubDate>Fri, 23 Jan 2026 00:00:00 +0000</pubDate>
-      <guid>https://hugopreview.vps.sherblog.es/youtube-y-twitch-a-podcast-en-docker/</guid>
-      <description>&lt;p&gt;Hace tiempo que uso unos sencillos scripts en bash para crear un podcast a partir del audio de unos cuantos canales de &lt;a href=&#34;https://www.youtube.com&#34;&gt;Youtube&lt;/a&gt; y &lt;a href=&#34;https://www.twitch.tv&#34;&gt;Twitch&lt;/a&gt;. Ahora lo vamos a meter en un contenedor para que sea más fácil de migrar a otra máquina.&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>Modificando Pi-hole desde Home assistant</title>
       <link>https://hugopreview.vps.sherblog.es/modificando-pi-hole-desde-home-assistant/</link>
       <pubDate>Wed, 21 Jan 2026 00:00:00 +0000</pubDate>
@@ -77,6 +70,13 @@
       <pubDate>Tue, 25 Feb 2025 00:00:00 +0000</pubDate>
       <guid>https://hugopreview.vps.sherblog.es/configurar-wireguard-de-home-assistant-en-cliente-linux/</guid>
       <description>&lt;p&gt;Por su sencillez y efectividad, tengo instalado el servidor de &lt;a href=&#34;https://www.wireguard.com&#34;&gt;Wireguard&lt;/a&gt; como un complemento de &lt;a href=&#34;https://www.home-assistant.io&#34;&gt;Home Assistant&lt;/a&gt;. Esta es la forma de como he configurado un cliente linux para conectarse a la vpn desde el exterior de mi red local.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Instalación y configuración de Zerotier</title>
+      <link>https://hugopreview.vps.sherblog.es/instalaci%C3%B3n-y-configuraci%C3%B3n-de-zerotier/</link>
+      <pubDate>Tue, 26 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://hugopreview.vps.sherblog.es/instalaci%C3%B3n-y-configuraci%C3%B3n-de-zerotier/</guid>
+      <description>&lt;p&gt;Hace más de cinco años que empecé a usar &lt;a href=&#34;https://www.zerotier.com&#34;&gt;Zerotier&lt;/a&gt; tal y como en su día expliqué en este &lt;a href=&#34;https://hugopreview.vps.sherblog.es/primeros-pasos-con-zerotier/&#34;&gt;artículo&lt;/a&gt; como consecuencia de un problema con los puertos del router. Ahora lo reedito con todo lo que he aprendido en este tiempo.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
